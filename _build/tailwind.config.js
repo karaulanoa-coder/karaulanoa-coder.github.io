@@ -4,6 +4,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        page: '#f4f8fc',
         darkBg: '#090d16',
         cardBg: '#131b2e',
         cardBorder: '#1e293b',
