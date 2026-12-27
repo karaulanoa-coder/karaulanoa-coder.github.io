@@ -126,7 +126,7 @@ def page(meta, main, graph, active):
     <meta property="og:title" content="{esc(meta.get("og_title", meta["h1"]))}">
     <meta property="og:description" content="{esc(meta["description"])}">
     <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{SITE + img_url(meta, "cover") if meta.get("slug_dir") and img_exists(meta, "cover") else OG}">
+    <meta property="og:image" content="{SITE + img_url(meta, "cover").replace("cover.webp", "og.jpg") if meta.get("slug_dir") and img_exists(meta, "cover") else OG}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">{extra}
@@ -207,7 +207,7 @@ def add_images(meta):
         if not img_exists(meta, str(i)):
             continue
         fig = (f'<figure class="post-figure"><img src="{img_url(meta, str(i))}" alt="{esc(im["alt"])}" loading="lazy" '
-               f'width="1600" height="900"><figcaption>{esc(im.get("caption", ""))}</figcaption></figure>')
+               f'width="1280" height="720"><figcaption>{esc(im.get("caption", ""))}</figcaption></figure>')
         m = re.search(r"(<h2>" + re.escape(im["after"]) + r".*?</h2>\s*<p>.*?</p>)", body, re.S)
         if m:
             body = body[:m.end()] + "\n" + fig + body[m.end():]
@@ -249,7 +249,7 @@ def render_post(meta, section_name, section_url):
     body = add_images(meta)
     cover = ""
     if img_exists(meta, "cover"):
-        cover = f'''            <figure class="mb-10 -mx-4 sm:mx-0"><img src="{img_url(meta, "cover")}" alt="{esc(meta.get("cover_alt", meta["h1"]))}" width="1600" height="900" class="w-full aspect-video object-cover sm:rounded-3xl border border-cardBorder" fetchpriority="high"></figure>'''
+        cover = f'''            <figure class="mb-10 -mx-4 sm:mx-0"><img src="{img_url(meta, "cover")}" alt="{esc(meta.get("cover_alt", meta["h1"]))}" width="1280" height="720" class="w-full aspect-video object-cover sm:rounded-3xl border border-cardBorder" fetchpriority="high"></figure>'''
     main = f'''        <article class="max-w-3xl mx-auto">
 {c_html}
             <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">{esc(label)}</span>
@@ -264,7 +264,7 @@ def render_post(meta, section_name, section_url):
 {cta()}
         </article>'''
     art = {"@type": "NewsArticle" if meta["type"] == "news" else "Article", "headline": meta["h1"],
-           "description": meta["description"], "image": SITE + img_url(meta, "cover") if img_exists(meta, "cover") else OG, "inLanguage": "ru", "datePublished": meta["date"],
+           "description": meta["description"], "image": SITE + img_url(meta, "cover").replace("cover.webp", "og.jpg") if img_exists(meta, "cover") else OG, "inLanguage": "ru", "datePublished": meta["date"],
            "dateModified": meta.get("updated", meta["date"]), "author": {"@id": f"{SITE}/#person"},
            "publisher": {"@id": f"{SITE}/#person"}, "mainEntityOfPage": SITE + meta["url"]}
     return page(meta, main, [art, c_ld] + f_ld, meta["type"])
