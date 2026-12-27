@@ -1,6 +1,6 @@
 /** Tailwind 3 config for olegwald.com. Same theme as the old CDN config. */
 module.exports = {
-  content: ['./*.html', './**/*.html', '!./node_modules/**'],
+  content: ['./*.html', './**/*.html', './_build/*.py', '!./node_modules/**'],
   theme: {
     extend: {
       colors: {

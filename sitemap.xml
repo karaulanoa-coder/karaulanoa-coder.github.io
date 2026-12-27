@@ -1,27 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://olegwald.com/</loc>
-        <lastmod>2026-12-19</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
-<url>
-    <loc>https://olegwald.com/kak-pisat-obzory-onlain-kazino.html</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-</url>
-    <url>
-        <loc>https://olegwald.com/kak-proverit-kvalifikatsiyu-igaming-kopiraytera.html</loc>
-        <lastmod>2026-12-19</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://olegwald.com/uslugi/</loc>
-        <lastmod>2026-12-19</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
+    <url><loc>https://olegwald.com/</loc><lastmod>2026-12-27</lastmod><priority>1.0</priority></url>
+    <url><loc>https://olegwald.com/uslugi/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+    <url><loc>https://olegwald.com/blog/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
+    <url><loc>https://olegwald.com/novosti/</loc><lastmod>2026-12-27</lastmod><priority>0.7</priority></url>
+    <url><loc>https://olegwald.com/blog/kopirajter-dlya-stati/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+    <url><loc>https://olegwald.com/blog/kopirajter-ili-nejroset/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+    <url><loc>https://olegwald.com/novosti/avstriya-otmena-monopolii-onlajn-kazino/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+    <url><loc>https://olegwald.com/novosti/google-december-2026-core-update/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+    <url><loc>https://olegwald.com/novosti/kolumbiya-nds-19-azartnye-igry/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+    <url><loc>https://olegwald.com/uslugi/arbitrazh/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+    <url><loc>https://olegwald.com/uslugi/kopirajter-dlya-sajta/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+    <url><loc>https://olegwald.com/uslugi/reklamnye-teksty/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+    <url><loc>https://olegwald.com/kak-pisat-obzory-onlain-kazino.html</loc><lastmod>2026-10-12</lastmod><priority>0.8</priority></url>
+    <url><loc>https://olegwald.com/kak-proverit-kvalifikatsiyu-igaming-kopiraytera.html</loc><lastmod>2026-10-13</lastmod><priority>0.8</priority></url>
 </urlset>
