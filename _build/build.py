@@ -7,9 +7,12 @@ type: article | news | service. Разделы /blog/ и /novosti/ собира�
 Запуск из корня репозитория:  python3 _build/build.py
 Потом пересобрать CSS (см. _build/README.md).
 """
+import hashlib
 import html
 import json
+import os
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -123,7 +126,7 @@ def page(meta, main, graph, active):
     <meta property="og:title" content="{esc(meta.get("og_title", meta["h1"]))}">
     <meta property="og:description" content="{esc(meta["description"])}">
     <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{OG}">
+    <meta property="og:image" content="{SITE + img_url(meta, "cover").replace("cover.webp", "og.jpg") if meta.get("slug_dir") and img_exists(meta, "cover") else OG}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">{extra}
@@ -182,6 +185,35 @@ def faq_block(faq):
             </section>''', [ld]
 
 
+IMG_ROOT = ROOT / "assets" / "img" / "posts"
+
+
+def img_file(meta, name):
+    return IMG_ROOT / meta["slug_dir"] / f"{name}.webp"
+
+
+def img_exists(meta, name):
+    return bool(meta.get("slug_dir")) and img_file(meta, name).exists()
+
+
+def img_url(meta, name):
+    return f"/assets/img/posts/{meta['slug_dir']}/{name}.webp"
+
+
+def add_images(meta):
+    """Вставляет картинки 1 и 2 после подзаголовков, указанных в meta.images."""
+    body = meta["body"]
+    for i, im in enumerate(meta.get("images", []), start=1):
+        if not img_exists(meta, str(i)):
+            continue
+        fig = (f'<figure class="post-figure"><img src="{img_url(meta, str(i))}" alt="{esc(im["alt"])}" loading="lazy" '
+               f'width="1280" height="720"><figcaption>{esc(im.get("caption", ""))}</figcaption></figure>')
+        m = re.search(r"(<h2>" + re.escape(im["after"]) + r".*?</h2>\s*<p>.*?</p>)", body, re.S)
+        if m:
+            body = body[:m.end()] + "\n" + fig + body[m.end():]
+    return body
+
+
 def read_all():
     out = []
     for p in sorted(CONTENT.rglob("*.html")):
@@ -191,6 +223,8 @@ def read_all():
             raise SystemExit(f"нет метаданных: {p}")
         meta = json.loads(m.group(1))
         meta["body"] = raw[m.end():]
+        if meta["type"] in ("article", "news"):
+            meta["slug_dir"] = meta["url"].strip("/").split("/")[-1]
         out.append(meta)
     return out
 
@@ -203,7 +237,7 @@ def render_post(meta, section_name, section_url):
     if meta.get("updated") and meta["updated"] != meta["date"]:
         upd = f' · обновлено <time datetime="{meta["updated"]}">{ru_date(meta["updated"])}</time>'
     sources = ""
-    if meta.get("sources"):
+    if meta.get("sources") and meta.get("show_sources"):
         lis = "\n".join(f'                    <li><a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(t)}</a></li>'
                         for t, u in meta["sources"])
         sources = f'''            <section class="mt-10 text-sm text-slate-400">
@@ -212,20 +246,25 @@ def render_post(meta, section_name, section_url):
 {lis}
                 </ul>
             </section>'''
+    body = add_images(meta)
+    cover = ""
+    if img_exists(meta, "cover"):
+        cover = f'''            <figure class="mb-10 -mx-4 sm:mx-0"><img src="{img_url(meta, "cover")}" alt="{esc(meta.get("cover_alt", meta["h1"]))}" width="1280" height="720" class="w-full aspect-video object-cover sm:rounded-3xl border border-cardBorder" fetchpriority="high"></figure>'''
     main = f'''        <article class="max-w-3xl mx-auto">
 {c_html}
             <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">{esc(label)}</span>
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">{esc(meta["h1"])}</h1>
             <p class="text-slate-400 text-sm mb-10">Олег Вальд · <time datetime="{meta["date"]}">{ru_date(meta["date"])}</time>{upd}</p>
+{cover}
             <div class="prose-site">
-{meta["body"]}
+{body}
             </div>
 {sources}
 {f_html}
 {cta()}
         </article>'''
     art = {"@type": "NewsArticle" if meta["type"] == "news" else "Article", "headline": meta["h1"],
-           "description": meta["description"], "image": OG, "inLanguage": "ru", "datePublished": meta["date"],
+           "description": meta["description"], "image": SITE + img_url(meta, "cover").replace("cover.webp", "og.jpg") if img_exists(meta, "cover") else OG, "inLanguage": "ru", "datePublished": meta["date"],
            "dateModified": meta.get("updated", meta["date"]), "author": {"@id": f"{SITE}/#person"},
            "publisher": {"@id": f"{SITE}/#person"}, "mainEntityOfPage": SITE + meta["url"]}
     return page(meta, main, [art, c_ld] + f_ld, meta["type"])
@@ -272,7 +311,12 @@ def render_index(kind, items):
                 "lead": "Что меняется в iGaming, арбитраже и поиске — и что из этого следует для контента."}
         name = "Новости"
     c_html, c_ld = crumbs([("Главная", "/"), (name, meta["url"])])
-    cards = "\n".join(f'''                <a href="{m["url"]}" class="block p-7 rounded-2xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
+    def thumb(m):
+        if m.get("slug_dir") and img_exists(m, "cover"):
+            return f'<img src="{img_url(m, "cover")}" alt="" loading="lazy" width="800" height="450" class="w-full aspect-video object-cover rounded-xl mb-5 border border-cardBorder">'
+        return ""
+    cards = "\n".join(f'''                <a href="{m["url"]}" class="block p-5 sm:p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
+                    {thumb(m)}
                     <div class="text-xs text-slate-400 mb-3"><time datetime="{m["date"]}">{ru_date(m["date"])}</time>{" · " + esc(m["tag"]) if m.get("tag") else ""}</div>
                     <h2 class="text-xl font-bold text-white mb-3">{esc(m["h1"])}</h2>
                     <p class="text-slate-400 text-sm leading-relaxed">{esc(m["excerpt"])}</p>
@@ -292,10 +336,10 @@ def render_index(kind, items):
 
 # Старые статьи, которые не генерируются, но должны быть в блоге.
 LEGACY = [
-    {"url": "/kak-pisat-obzory-onlain-kazino.html", "date": "2026-10-12", "tag": "iGaming",
+    {"url": "/kak-pisat-obzory-onlain-kazino.html", "slug_dir": "kak-pisat-obzory-onlain-kazino", "date": "2026-10-12", "tag": "iGaming",
      "h1": "Как писать обзоры онлайн-казино, которые проходят модерацию и конвертируют игроков",
      "excerpt": "Бонусы, вейджеры, лицензии и платёжные методы: как разбирать их честно, чтобы обзору доверяли игроки и поисковики."},
-    {"url": "/kak-proverit-kvalifikatsiyu-igaming-kopiraytera.html", "date": "2026-10-13", "tag": "iGaming",
+    {"url": "/kak-proverit-kvalifikatsiyu-igaming-kopiraytera.html", "slug_dir": "kak-proverit-kvalifikatsiyu-igaming-kopiraytera", "date": "2026-10-13", "tag": "iGaming",
      "h1": "Чек-лист для HR: как за 10 минут проверить квалификацию iGaming-копирайтера",
      "excerpt": "Вопросы про RTP, липкие бонусы и E-E-A-T, которые быстро отделяют опытного автора от новичка."},
 ]
@@ -336,7 +380,23 @@ def main():
                      for u, p in urls)
     (ROOT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n')
+    build_css_and_stamp()
     print("собрано:", len(built), "страниц +", idx)
+
+
+def build_css_and_stamp():
+    """Собирает CSS и ставит ?v=<хэш> во все ссылки на него, чтобы браузеры не держали старую версию."""
+    tw = os.environ.get("TAILWIND", "npx --yes tailwindcss@3").split()
+    subprocess.run(tw + ["-c", "_build/tailwind.config.js", "-i", "_build/input.css", "-o", "assets/css/site.css", "--minify"],
+                   cwd=ROOT, check=True, capture_output=True)
+    v = hashlib.md5((ROOT / "assets/css/site.css").read_bytes()).hexdigest()[:8]
+    for f in ROOT.rglob("*.html"):
+        if "_build" in f.parts or "node_modules" in f.parts:
+            continue
+        t = f.read_text()
+        n = re.sub(r'href="/assets/css/site\.css(\?v=[0-9a-f]+)?"', f'href="/assets/css/site.css?v={v}"', t)
+        if n != t:
+            f.write_text(n)
 
 
 if __name__ == "__main__":
