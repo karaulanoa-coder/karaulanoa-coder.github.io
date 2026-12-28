@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Как очеловечить текст, написанный ИИ | Олег Вальд</title>
+    <meta name="description" content="Как очеловечить текст нейросети вручную: семь правок с примерами «было — стало», готовый промпт и чек-лист. Без сервисов и ошибок в фактах.">
+    <link rel="canonical" href="https://olegwald.com/blog/kak-ochelovechit-tekst/">
+    <meta name="theme-color" content="#090d16">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Олег Вальд">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Как очеловечить текст, написанный ИИ: семь правок редактора">
+    <meta property="og:description" content="Как очеловечить текст нейросети вручную: семь правок с примерами «было — стало», готовый промпт и чек-лист. Без сервисов и ошибок в фактах.">
+    <meta property="og:url" content="https://olegwald.com/blog/kak-ochelovechit-tekst/">
+    <meta property="og:image" content="https://olegwald.com/assets/img/posts/kak-ochelovechit-tekst/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-28">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css?v=36668cfc">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://olegwald.com/#person",
+      "name": "Олег Вальд",
+      "url": "https://olegwald.com/",
+      "sameAs": [
+        "https://t.me/olegwald"
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Как очеловечить текст, написанный ИИ: семь правок редактора",
+      "description": "Как очеловечить текст нейросети вручную: семь правок с примерами «было — стало», готовый промпт и чек-лист. Без сервисов и ошибок в фактах.",
+      "image": "https://olegwald.com/assets/img/posts/kak-ochelovechit-tekst/og.jpg",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@id": "https://olegwald.com/#person"
+      },
+      "publisher": {
+        "@id": "https://olegwald.com/#person"
+      },
+      "mainEntityOfPage": "https://olegwald.com/blog/kak-ochelovechit-tekst/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://olegwald.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://olegwald.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Как очеловечить текст",
+          "item": "https://olegwald.com/blog/kak-ochelovechit-tekst/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли очеловечить текст бесплатно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Правки из этой статьи делаются руками, промпт можно вставить в любую нейросеть с бесплатным доступом. Проверять факты всё равно придётся самому."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Помогают ли сервисы «очеловечивания»?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Они перефразируют: меняют слова и порядок предложений. Фактов и опыта сервис не добавит, а смысл исказить может. После него текст нужно сверить с исходником."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как проверить, что текст больше не похож на ИИ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Прочитайте его вслух и отметьте места, где запнулись или заскучали. Детекторы дают только вероятность и ошибаются в обе стороны, поэтому единственным судьёй их делать не стоит."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько времени занимает правка?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Зависит от исходника. Если нейросеть получила факты и план, хватает вычитки. Если текст написан по одной фразе запроса, часто быстрее составить план заново."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #090d16; color: #f8fafc; }
+        .glass-nav { background: rgba(9, 13, 22, 0.85); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">О</div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">Олег Вальд</span>
+                    <span class="block text-xs text-slate-400 font-medium">Copywriter &amp; Editor</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="/#about" class="hover:text-cyan-400 transition-colors">Обо мне</a>
+                <a href="/uslugi/" class="hover:text-cyan-400 transition-colors">Услуги</a>
+                <a href="/blog/" class="text-cyan-400">Блог</a>
+                <a href="/novosti/" class="hover:text-cyan-400 transition-colors">Новости</a>
+                <a href="/#contact" class="hover:text-cyan-400 transition-colors">Контакты</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all"><svg class="fa-i" viewBox="0 0 496 512" aria-hidden="true"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg> <span class="hidden sm:inline">Telegram</span></a>
+                <details class="md:hidden relative">
+                    <summary class="list-none cursor-pointer px-3 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm">Меню</summary>
+                    <nav class="absolute right-0 mt-2 w-48 p-3 rounded-xl bg-cardBg border border-cardBorder shadow-xl">
+            <a href="/#about" class="block py-2 text-slate-300 hover:text-cyan-400">Обо мне</a>
+            <a href="/uslugi/" class="block py-2 text-slate-300 hover:text-cyan-400">Услуги</a>
+            <a href="/blog/" class="block py-2 text-slate-300 hover:text-cyan-400">Блог</a>
+            <a href="/novosti/" class="block py-2 text-slate-300 hover:text-cyan-400">Новости</a>
+            <a href="/#contact" class="block py-2 text-slate-300 hover:text-cyan-400">Контакты</a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
+    <main class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+        <article class="max-w-3xl mx-auto">
+            <nav class="text-sm text-slate-400 mb-6" aria-label="Хлебные крошки"><a href="/" class="hover:text-cyan-400">Главная</a> <span class="mx-2">/</span> <a href="/blog/" class="hover:text-cyan-400">Блог</a> <span class="mx-2">/</span> <span class="text-slate-300">Как очеловечить текст</span></nav>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">Нейросети</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">Как очеловечить текст, написанный ИИ: семь правок редактора</h1>
+            <p class="text-slate-400 text-sm mb-10">Олег Вальд · <time datetime="2026-12-28">28 декабря 2026</time></p>
+            <figure class="mb-10 -mx-4 sm:mx-0"><img src="/assets/img/posts/kak-ochelovechit-tekst/cover.webp" alt="Зачёркнутые штампы нейросетей, под ними короткая фраза «Напишите по делу»" width="1280" height="720" class="w-full aspect-video object-cover sm:rounded-3xl border border-cardBorder" fetchpriority="high"></figure>
+            <div class="prose-site">
+<div class="summary">
+<strong>Коротко</strong>
+<ul>
+<li>Машинный текст выдают не отдельные слова, а пустота: в нём нет фактов, примеров и позиции.</li>
+<li>Начинайте с удаления. После него часто остаётся половина текста, и она лучше целого.</li>
+<li>Потом добавьте то, чего нейросеть не знает: цены, случаи, ваши наблюдения.</li>
+<li>Синонимайзер эту работу не сделает: он меняет слова, а не содержание.</li>
+</ul>
+</div>
+
+<h2>Почему текст нейросети легко узнать</h2>
+<p>Нейросеть подбирает вероятное продолжение фразы. Поэтому без вводных она пишет то, что подошло бы любой компании и любой теме. Читатель видит гладкие предложения и не узнаёт ничего нового.</p>
+<p>Отсюда главное правило: <mark>сначала правьте содержание, потом стиль</mark>. Если заменить «является» на тире, а мысль оставить пустой, текст останется машинным.</p>
+
+<h2>Семь правок с примерами</h2>
+
+<h3>1. Удалите разгон</h3>
+<p>Первый абзац у нейросети почти всегда вступление ни о чём. Уберите его и посмотрите, потерялся ли смысл.</p>
+<table><thead><tr><th>Было</th><th>Стало</th></tr></thead><tbody>
+<tr><td>В современном мире выбор зимних шин играет ключевую роль в обеспечении безопасности каждого водителя.</td><td>Зимние шины выбирают по дорогам, по которым вы ездите: для чистого города одни, для льда и трассы другие.</td></tr>
+</tbody></table>
+
+<h3>2. Замените оценки фактами</h3>
+<p>«Быстро», «качественно», «удобно» ничего не сообщают. Спросите себя: насколько, чем, по сравнению с чем.</p>
+<table><thead><tr><th>Было</th><th>Стало</th></tr></thead><tbody>
+<tr><td>Мы предлагаем быструю доставку и индивидуальный подход.</td><td>Привозим в день заказа, если оформить до 14:00. Перед выездом курьер звонит.</td></tr>
+</tbody></table>
+
+<h3>3. Уберите конструкцию «не просто…, а…»</h3>
+<p>Один раз она работает. У нейросети встречается в каждом втором абзаце.</p>
+<table><thead><tr><th>Было</th><th>Стало</th></tr></thead><tbody>
+<tr><td>Это не просто кофейня, а настоящее пространство для вдохновения.</td><td>В кофейне шесть столов с розетками и тихий зал для работы.</td></tr>
+</tbody></table>
+
+<h3>4. Сломайте ровный ритм</h3>
+<p>Предложения у модели примерно одной длины, абзацы тоже. Разбейте длинное. Соедините два коротких. Пусть ритм зависит от мысли.</p>
+
+<h3>5. Уберите тройки</h3>
+<p>«Удобно, быстро и надёжно», «планирование, анализ и контроль». Нейросеть любит перечислять по три, даже если важен один пункт. Оставьте его и раскройте.</p>
+
+<h3>6. Верните действующее лицо</h3>
+<p>Кто именно делает? «Осуществляется проверка» превратите в «редактор сверяет цифры с договором».</p>
+<table><thead><tr><th>Было</th><th>Стало</th></tr></thead><tbody>
+<tr><td>После оформления заявки осуществляется обработка данных и последующее согласование условий.</td><td>Менеджер перезвонит, уточнит адрес и назовёт цену.</td></tr>
+</tbody></table>
+
+<h3>7. Добавьте то, чего нейросеть не знает</h3>
+<p>Случай с клиентом, частую ошибку, своё мнение с объяснением, фотографию с объекта. Это самая ценная правка: её нельзя получить ни промптом, ни сервисом.</p>
+
+<h2>Слова, с которых стоит начать чистку</h2>
+<p>Прогоните текст поиском по странице. Встретили — удалите или перепишите предложение.</p>
+<table><thead><tr><th>Штамп</th><th>Что сделать</th></tr></thead><tbody>
+<tr><td>в современном мире, в наше время</td><td>Удалить вместе с предложением</td></tr>
+<tr><td>играет ключевую роль, имеет большое значение</td><td>Написать, на что именно влияет</td></tr>
+<tr><td>широкий спектр, множество возможностей</td><td>Перечислить или назвать число</td></tr>
+<tr><td>важно отметить, стоит подчеркнуть</td><td>Удалить, мысль оставить</td></tr>
+<tr><td>является, осуществляет, представляет собой</td><td>Поставить тире или живой глагол</td></tr>
+<tr><td>таким образом, подводя итог</td><td>Удалить абзац, если он повторяет сказанное</td></tr>
+</tbody></table>
+
+<h2>Промпт, который экономит правки</h2>
+<p>Часть работы можно отдать самой нейросети. Вставьте промпт вместе с текстом и своими фактами:</p>
+<div class="tip"><strong>Скопируйте</strong>Отредактируй текст ниже. Читатель: [кто]. Цель: [что он должен понять или сделать]. Удали вступления, оценки без доказательств и повторы. Пиши короткими и длинными предложениями вперемешку, в действительном залоге. Не добавляй фактов, которых нет в тексте и в моём списке. Где факта не хватает, поставь [уточнить]. Мои факты: [цены, сроки, примеры]. В конце перечисли, что изменил.</div>
+<p>Просьба ставить «[уточнить]» здесь важнее всего. Без неё модель может заполнить пробел правдоподобной выдумкой, и вы её не заметите.</p>
+
+<h2>Чего не делать</h2>
+<div class="warn"><strong>Три плохих способа</strong>Вставлять опечатки ради «живости», гонять текст через несколько перефразировщиков, придумывать личный опыт. Первое выглядит небрежно, второе портит смысл, третье — обман читателя.</div>
+<p>И не гонитесь за процентом в детекторе. Клиенту важно, ответил ли текст на его вопрос.</p>
+
+<h2>Чек-лист перед публикацией</h2>
+<ul>
+<li>Первое предложение уже о деле.</li>
+<li>В каждом разделе есть факт, пример или совет, который можно применить.</li>
+<li>Цифры, имена и цены сверены с первоисточником.</li>
+<li>Текст не подойдёт конкуренту, если поменять название компании.</li>
+<li>Вы прочитали его вслух и ни разу не сбились.</li>
+</ul>
+<p>Споткнулись на четвёртом пункте — вернитесь к правке номер семь. О том, какие тексты вообще стоит поручать модели, читайте в статье <a href="/blog/kopirajter-ili-nejroset/">«Копирайтер или нейросеть»</a>. Если текстов много и вычитывать их некому, <a href="/uslugi/">возьму редактуру на себя</a>.</p>
+
+            </div>
+
+            <section class="mt-16">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-6">Частые вопросы</h2>
+                <div class="space-y-4">
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Можно ли очеловечить текст бесплатно?</summary>
+                        <p class="text-slate-400 mt-3">Да. Правки из этой статьи делаются руками, промпт можно вставить в любую нейросеть с бесплатным доступом. Проверять факты всё равно придётся самому.</p>
+                    </details>
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Помогают ли сервисы «очеловечивания»?</summary>
+                        <p class="text-slate-400 mt-3">Они перефразируют: меняют слова и порядок предложений. Фактов и опыта сервис не добавит, а смысл исказить может. После него текст нужно сверить с исходником.</p>
+                    </details>
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Как проверить, что текст больше не похож на ИИ?</summary>
+                        <p class="text-slate-400 mt-3">Прочитайте его вслух и отметьте места, где запнулись или заскучали. Детекторы дают только вероятность и ошибаются в обе стороны, поэтому единственным судьёй их делать не стоит.</p>
+                    </details>
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Сколько времени занимает правка?</summary>
+                        <p class="text-slate-400 mt-3">Зависит от исходника. Если нейросеть получила факты и план, хватает вычитки. Если текст написан по одной фразе запроса, часто быстрее составить план заново.</p>
+                    </details>
+                </div>
+            </section>
+            <section class="mt-16 p-8 sm:p-10 rounded-3xl bg-cardBg border border-cardBorder text-center">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Обсудим задачу</h2>
+                <p class="text-slate-400 mb-6">Нужен текст, редактура или контент для сайта? Напишите — отвечу и назову цену.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold"><svg class="fa-i" viewBox="0 0 496 512" aria-hidden="true"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg> Написать в Telegram</a>
+                    <a href="/uslugi/" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-darkBg border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold">Услуги и цены</a>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer class="py-12 border-t border-slate-800/80 bg-darkBg text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>Олег Вальд © 2026</span>
+            <nav class="flex flex-wrap gap-5">
+                <a href="/uslugi/" class="hover:text-cyan-400">Услуги</a>
+                <a href="/blog/" class="hover:text-cyan-400">Блог</a>
+                <a href="/novosti/" class="hover:text-cyan-400">Новости</a>
+                <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="hover:text-cyan-400">Telegram</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
