@@ -224,7 +224,7 @@ def read_all():
         meta = json.loads(m.group(1))
         meta["body"] = raw[m.end():]
         if meta["type"] in ("article", "news"):
-            meta["slug_dir"] = meta["url"].strip("/").split("/")[-1]
+            meta["slug_dir"] = meta["url"].strip("/").split("/")[-1].removesuffix(".html")
         out.append(meta)
     return out
 
@@ -334,19 +334,13 @@ def render_index(kind, items):
     return meta, page(meta, main, [coll, c_ld], kind)
 
 
-# Старые статьи, которые не генерируются, но должны быть в блоге.
-LEGACY = [
-    {"url": "/kak-pisat-obzory-onlain-kazino.html", "slug_dir": "kak-pisat-obzory-onlain-kazino", "date": "2026-10-12", "tag": "iGaming",
-     "h1": "Как писать обзоры онлайн-казино, которые проходят модерацию и конвертируют игроков",
-     "excerpt": "Бонусы, вейджеры, лицензии и платёжные методы: как разбирать их честно, чтобы обзору доверяли игроки и поисковики."},
-    {"url": "/kak-proverit-kvalifikatsiyu-igaming-kopiraytera.html", "slug_dir": "kak-proverit-kvalifikatsiyu-igaming-kopiraytera", "date": "2026-10-13", "tag": "iGaming",
-     "h1": "Чек-лист для HR: как за 10 минут проверить квалификацию iGaming-копирайтера",
-     "excerpt": "Вопросы про RTP, липкие бонусы и E-E-A-T, которые быстро отделяют опытного автора от новичка."},
-]
+# Страницы вне генератора, которые нужно показать в блоге (сейчас таких нет).
+LEGACY = []
 
 
 def write(url, text):
-    out = ROOT / url.strip("/") / "index.html"
+    # адреса вида /name.html (октябрьские статьи) сохраняются как есть
+    out = ROOT / url.strip("/") if url.endswith(".html") else ROOT / url.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text)
     return out
