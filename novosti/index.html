@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=ad7b46b4">
+    <link rel="stylesheet" href="/assets/css/site.css?v=7d4ba1d8">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,6 +43,11 @@
       "url": "https://olegwald.com/novosti/",
       "description": "Короткие новости iGaming, арбитража трафика и поиска с выводом: что это значит для контента и SEO.",
       "hasPart": [
+        {
+          "@type": "Article",
+          "headline": "Болгария с 1 января запрещает почти всю рекламу азартных игр: что останется аффилейтам",
+          "url": "https://olegwald.com/novosti/bolgariya-zapret-reklamy-azartnyh-igr/"
+        },
         {
           "@type": "Article",
           "headline": "Австрия отменяет монополию на онлайн-казино: нелицензированным операторам — до 31 декабря",
@@ -117,12 +122,18 @@
             </div>
         </div>
     </header>
-    <main class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+    <main id="main" class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
         <div class="max-w-5xl mx-auto">
             <nav class="text-sm text-slate-400 mb-6" aria-label="Хлебные крошки"><a href="/" class="hover:text-cyan-400">Главная</a> <span class="mx-2">/</span> <span class="text-slate-300">Новости</span></nav>
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Новости</h1>
             <p class="text-lg text-slate-400 mb-12">Что меняется в iGaming, арбитраже и поиске — и что из этого следует для контента.</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="/novosti/bolgariya-zapret-reklamy-azartnyh-igr/" class="block p-5 sm:p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
+                    <img src="/assets/img/posts/bolgariya-zapret-reklamy-azartnyh-igr/cover.webp" alt="" loading="lazy" width="800" height="450" class="w-full aspect-video object-cover rounded-xl mb-5 border border-cardBorder">
+                    <div class="text-xs text-slate-400 mb-3"><time datetime="2026-12-31">31 декабря 2026</time></div>
+                    <h2 class="text-xl font-bold text-white mb-3">Болгария с 1 января запрещает почти всю рекламу азартных игр: что останется аффилейтам</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">Лицензированным аффилейтам оставили один сайт и пять каналов. О бонусах и фрибетах писать нельзя.</p>
+                </a>
                 <a href="/novosti/avstriya-otmena-monopolii-onlajn-kazino/" class="block p-5 sm:p-6 rounded-2xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
                     <img src="/assets/img/posts/avstriya-otmena-monopolii-onlajn-kazino/cover.webp" alt="" loading="lazy" width="800" height="450" class="w-full aspect-video object-cover rounded-xl mb-5 border border-cardBorder">
                     <div class="text-xs text-slate-400 mb-3"><time datetime="2026-12-27">27 декабря 2026</time></div>
@@ -151,9 +162,12 @@
                 <a href="/uslugi/" class="hover:text-cyan-400">Услуги</a>
                 <a href="/blog/" class="hover:text-cyan-400">Блог</a>
                 <a href="/novosti/" class="hover:text-cyan-400">Новости</a>
+                <a href="/en/" class="hover:text-cyan-400">English</a>
+                <a href="/politika/" class="hover:text-cyan-400">Конфиденциальность</a>
                 <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="hover:text-cyan-400">Telegram</a>
             </nav>
         </div>
     </footer>
+<script defer src="/assets/js/site.js"></script>
 </body>
 </html>

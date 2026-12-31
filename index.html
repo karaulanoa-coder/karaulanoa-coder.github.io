@@ -23,7 +23,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/site.css?v=ad7b46b4">
+    <link rel="stylesheet" href="/assets/css/site.css?v=7d4ba1d8">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,6 +103,9 @@
             box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(0, 0, 0, 0.2);
         }
     </style>
+    <link rel="alternate" hreflang="ru" href="https://olegwald.com/">
+    <link rel="alternate" hreflang="en" href="https://olegwald.com/en/">
+    <link rel="alternate" hreflang="x-default" href="https://olegwald.com/">
 </head>
 <body class="bg-darkBg text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
 
@@ -373,6 +376,18 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <a href="/blog/nejroset-dlya-statej/" class="block p-5 sm:p-6 rounded-3xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
+                        <img src="/assets/img/posts/nejroset-dlya-statej/cover.webp" alt="" loading="lazy" width="1280" height="720" class="w-full aspect-video object-cover rounded-2xl mb-5 border border-cardBorder">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold">Нейросети</span>
+                        <h3 class="text-xl font-bold mt-4 mb-3 text-white">Нейросеть для статей: одно задание для трёх моделей</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">ChatGPT, Алиса и Gemini пишут текст, в котором не хватает цены. Кто её выдумал?</p>
+                    </a>
+                    <a href="/blog/proverit-tekst-na-nejroset/" class="block p-5 sm:p-6 rounded-3xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
+                        <img src="/assets/img/posts/proverit-tekst-na-nejroset/cover.webp" alt="" loading="lazy" width="1280" height="720" class="w-full aspect-video object-cover rounded-2xl mb-5 border border-cardBorder">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold">Нейросети</span>
+                        <h3 class="text-xl font-bold mt-4 mb-3 text-white">Как проверить текст на нейросеть: тест детекторов</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">Чехов, Конституция и ChatGPT в двух бесплатных сервисах.</p>
+                    </a>
                     <a href="/blog/kopirajter-dlya-stati/" class="block p-5 sm:p-6 rounded-3xl bg-cardBg border border-cardBorder hover:border-cyan-500/50 transition-all">
                         <img src="/assets/img/posts/kopirajter-dlya-stati/cover.webp" alt="" loading="lazy" width="1280" height="720" class="w-full aspect-video object-cover rounded-2xl mb-5 border border-cardBorder">
                         <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold">Заказчикам</span>
@@ -470,6 +485,7 @@
                                 <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all">
                                     Отправить заявку
                                 </button>
+                                <p class="text-xs text-slate-400">Отправляя форму, вы соглашаетесь с <a href="/politika/" class="underline hover:text-cyan-400">политикой конфиденциальности</a>.</p>
                             </form>
                         </div>
                     </div>
@@ -486,6 +502,7 @@
                 </div>
                 <span class="font-bold text-slate-200">Олег Вальд © 2026. Все права защищены.</span>
             </div>
+                <nav class="flex flex-wrap gap-5"><a href="/en/" class="hover:text-cyan-400">English</a><a href="/politika/" class="hover:text-cyan-400">Конфиденциальность</a></nav>
         </div>
     </footer>
 
@@ -497,5 +514,6 @@
             mobileMenu.classList.toggle('hidden');
         });
     </script>
+<script defer src="/assets/js/site.js"></script>
 </body>
 </html>
