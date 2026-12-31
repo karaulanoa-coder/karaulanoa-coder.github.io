@@ -84,6 +84,8 @@ FOOTER = f'''    <footer class="py-12 border-t border-slate-800/80 bg-darkBg tex
                 <a href="/uslugi/" class="hover:text-cyan-400">Услуги</a>
                 <a href="/blog/" class="hover:text-cyan-400">Блог</a>
                 <a href="/novosti/" class="hover:text-cyan-400">Новости</a>
+                <a href="/en/" class="hover:text-cyan-400">English</a>
+                <a href="/politika/" class="hover:text-cyan-400">Конфиденциальность</a>
                 <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="hover:text-cyan-400">Telegram</a>
             </nav>
         </div>
@@ -101,28 +103,58 @@ def cta(text="Нужен текст, редактура или контент д
             </section>'''
 
 
+EN_NAV = [("Services", "/en/#main"), ("Contact", "https://t.me/olegwald"), ("Русский", "/")]
+
+
+def to_en(h):
+    """Шапка и подвал для английской страницы."""
+    h = re.sub(r'(<nav class="hidden md:flex[^>]*>).*?(</nav>)', lambda m: m.group(1) + "".join(
+        f'<a href="{u}" class="hover:text-cyan-400 transition-colors">{t}</a>' for t, u in EN_NAV) + m.group(2), h, flags=re.S)
+    h = re.sub(r'(<nav class="absolute[^>]*>).*?(</nav>)', lambda m: m.group(1) + "".join(
+        f'<a href="{u}" class="block py-2 text-slate-300 hover:text-cyan-400">{t}</a>' for t, u in EN_NAV) + m.group(2), h, flags=re.S)
+    return h.replace(">О</div>", ">O</div>").replace("Олег Вальд", "Oleg Wald").replace("Меню", "Menu").replace('<a href="/" class="flex items-center gap-3 group">', '<a href="/en/" class="flex items-center gap-3 group">')
+
+
+EN_FOOTER = '''    <footer class="py-12 border-t border-slate-800/80 bg-darkBg text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>Oleg Wald © 2026</span>
+            <nav class="flex flex-wrap gap-5">
+                <a href="/" class="hover:text-cyan-400">Русская версия</a>
+                <a href="/politika/" class="hover:text-cyan-400">Privacy</a>
+                <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="hover:text-cyan-400">Telegram</a>
+            </nav>
+        </div>
+    </footer>'''
+
+
 def page(meta, main, graph, active):
+    en = meta.get("lang") == "en"
     url = SITE + meta["url"]
     og_type = "article" if meta["type"] in ("article", "news") else "website"
     extra = ""
     if og_type == "article":
         extra = f'\n    <meta property="article:published_time" content="{meta["date"]}">'
+    head_extra = ""
+    if en:
+        head_extra += "".join(f'\n    <link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l, u in (("ru", "/"), ("en", "/en/"), ("x-default", "/")))
+    if meta.get("noindex"):
+        head_extra += '\n    <meta name="robots" content="noindex, follow">'
     ld = json.dumps({"@context": "https://schema.org", "@graph": [PERSON] + graph}, ensure_ascii=False, indent=2)
     return f'''<!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="{'en' if en else 'ru'}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{esc(meta["title"])}</title>
     <meta name="description" content="{esc(meta["description"])}">
-    <link rel="canonical" href="{url}">
+    <link rel="canonical" href="{url}">{head_extra}
     <meta name="theme-color" content="#090d16">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="{og_type}">
-    <meta property="og:site_name" content="Олег Вальд">
-    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="{'Oleg Wald' if en else 'Олег Вальд'}">
+    <meta property="og:locale" content="{'en_US' if en else 'ru_RU'}">
     <meta property="og:title" content="{esc(meta.get("og_title", meta["h1"]))}">
     <meta property="og:description" content="{esc(meta["description"])}">
     <meta property="og:url" content="{url}">
@@ -143,11 +175,12 @@ def page(meta, main, graph, active):
     </style>
 </head>
 <body class="bg-darkBg text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
-{header(active)}
-    <main class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+{to_en(header(active)) if en else header(active)}
+    <main id="main" class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
 {main}
     </main>
-{FOOTER}
+{EN_FOOTER if en else FOOTER}
+<script defer src="/assets/js/site.js"></script>
 </body>
 </html>
 '''
@@ -271,12 +304,23 @@ def render_post(meta, section_name, section_url):
 
 
 def render_service(meta):
-    c_html, c_ld = crumbs([("Главная", "/"), ("Услуги", "/uslugi/"), (meta["crumb"], meta["url"])])
+    en, bare = meta.get("lang") == "en", meta.get("bare")
+    if en:
+        c_html, c_ld = "", None
+    elif bare:
+        c_html, c_ld = crumbs([("Главная", "/"), (meta["crumb"], meta["url"])])
+    else:
+        c_html, c_ld = crumbs([("Главная", "/"), ("Услуги", "/uslugi/"), (meta["crumb"], meta["url"])])
     f_html, f_ld = faq_block(meta.get("faq", []))
+    if en:
+        f_html = f_html.replace("Частые вопросы", "Questions clients ask")
+    cta_html = "" if bare else cta(meta.get("cta", "Расскажите о задаче в Telegram — отвечу и назову цену."))
+    if en:
+        cta_html = re.sub(r'\s*<a href="/uslugi/".*?</a>', "", cta_html, flags=re.S).replace("Обсудим задачу", "Tell me about the task").replace("Написать в Telegram", "Message me on Telegram")
     price = ""
     if meta.get("price"):
         price = f'''                <div class="inline-block px-6 py-4 rounded-2xl bg-cardBg border border-cyan-500/40 mb-10">
-                    <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Стоимость</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">{"Price" if en else "Стоимость"}</div>
                     <div class="text-2xl font-extrabold text-white">{esc(meta["price"])}</div>
                 </div>'''
     main = f'''        <div class="max-w-4xl mx-auto">
@@ -288,15 +332,15 @@ def render_service(meta):
 {meta["body"]}
             </div>
 {f_html}
-{cta(meta.get("cta", "Расскажите о задаче в Telegram — отвечу и назову цену."))}
+{cta_html}
         </div>'''
     svc = {"@type": "Service", "name": meta["h1"], "url": SITE + meta["url"], "description": meta["description"],
-           "provider": {"@id": f"{SITE}/#person"}, "inLanguage": "ru"}
+           "provider": {"@id": f"{SITE}/#person"}, "inLanguage": "en" if en else "ru"}
     if meta.get("price_value"):
         svc["offers"] = {"@type": "Offer", "priceCurrency": "RUB", "priceSpecification": {
             "@type": "UnitPriceSpecification", "price": meta["price_value"], "priceCurrency": "RUB", "minPrice": meta["price_value"],
             "referenceQuantity": {"@type": "QuantitativeValue", "value": 1000, "unitText": "знаков"}}}
-    return page(meta, main, [svc, c_ld] + f_ld, "service")
+    return page(meta, main, ([] if bare else [svc]) + ([c_ld] if c_ld else []) + f_ld, None if en or bare else "service")
 
 
 def render_index(kind, items):
@@ -366,7 +410,7 @@ def main():
         idx.append(meta["url"])
     # sitemap
     urls = [("/", "1.0"), ("/uslugi/", "0.9")] + [(u, "0.7") for u in idx]
-    urls += [(m["url"], "0.9" if m["type"] == "service" else "0.8") for m in built]
+    urls += [(m["url"], "0.9" if m["type"] == "service" else "0.8") for m in built if not m.get("noindex")]
     urls += [(m["url"], "0.8") for m in LEGACY]
     today = date.today().isoformat()
     lastmod = {m["url"]: m.get("updated", m.get("date", today)) for m in built + LEGACY}

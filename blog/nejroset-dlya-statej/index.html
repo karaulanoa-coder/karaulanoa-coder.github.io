@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейросеть для статей: тест трёх моделей | Олег Вальд</title>
+    <meta name="description" content="Какую нейросеть для статей выбрать: ChatGPT, Алиса и Gemini пишут один текст для сайта. Кто выдумал цену, кто предупредил и как ставить задачу.">
+    <link rel="canonical" href="https://olegwald.com/blog/nejroset-dlya-statej/">
+    <meta name="theme-color" content="#090d16">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Олег Вальд">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Нейросеть для статей: дал трём моделям одно задание с ловушкой">
+    <meta property="og:description" content="Какую нейросеть для статей выбрать: ChatGPT, Алиса и Gemini пишут один текст для сайта. Кто выдумал цену, кто предупредил и как ставить задачу.">
+    <meta property="og:url" content="https://olegwald.com/blog/nejroset-dlya-statej/">
+    <meta property="og:image" content="https://olegwald.com/assets/img/posts/nejroset-dlya-statej/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-31">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css?v=7d4ba1d8">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://olegwald.com/#person",
+      "name": "Олег Вальд",
+      "url": "https://olegwald.com/",
+      "sameAs": [
+        "https://t.me/olegwald"
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Нейросеть для статей: дал трём моделям одно задание с ловушкой",
+      "description": "Какую нейросеть для статей выбрать: ChatGPT, Алиса и Gemini пишут один текст для сайта. Кто выдумал цену, кто предупредил и как ставить задачу.",
+      "image": "https://olegwald.com/assets/img/posts/nejroset-dlya-statej/og.jpg",
+      "inLanguage": "ru",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://olegwald.com/#person"
+      },
+      "publisher": {
+        "@id": "https://olegwald.com/#person"
+      },
+      "mainEntityOfPage": "https://olegwald.com/blog/nejroset-dlya-statej/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://olegwald.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Блог",
+          "item": "https://olegwald.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Нейросеть для статей",
+          "item": "https://olegwald.com/blog/nejroset-dlya-statej/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Какая нейросеть лучше пишет статьи на русском?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Грамотно пишут все три. В моём тесте ChatGPT осторожнее обращался с фактами, у Алисы живее слог, Gemini написал самый связный текст, но с выдуманными условиями. Для сайта я бы начинал с той, которая не придумывает."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли написать статью в нейросети бесплатно?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. ChatGPT ответил мне без входа в аккаунт, Алиса — на бесплатном тарифе. Лимиты и условия сервисы меняют, поэтому проверяйте их перед большой работой."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подойдёт ли нейросеть для научной статьи?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для плана, поиска формулировок и вычитки — да. Ссылки и цитаты проверяйте по самим источникам: модель может сослаться на работу, которой нет. И уточните правила журнала."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как длинную статью писать в нейросети?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "По частям. Сначала план, потом раздел за разделом, и в каждый запрос добавляйте свои факты. Целиком длинный текст получается ровным и пустым."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #090d16; color: #f8fafc; }
+        .glass-nav { background: rgba(9, 13, 22, 0.85); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-purple-600 flex items-center justify-center font-bold text-lg text-white shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">О</div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">Олег Вальд</span>
+                    <span class="block text-xs text-slate-400 font-medium">Copywriter &amp; Editor</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="/#about" class="hover:text-cyan-400 transition-colors">Обо мне</a>
+                <a href="/uslugi/" class="hover:text-cyan-400 transition-colors">Услуги</a>
+                <a href="/blog/" class="text-cyan-400">Блог</a>
+                <a href="/novosti/" class="hover:text-cyan-400 transition-colors">Новости</a>
+                <a href="/#contact" class="hover:text-cyan-400 transition-colors">Контакты</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold text-sm shadow-lg shadow-cyan-500/20 transition-all"><svg class="fa-i" viewBox="0 0 496 512" aria-hidden="true"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg> <span class="hidden sm:inline">Telegram</span></a>
+                <details class="md:hidden relative">
+                    <summary class="list-none cursor-pointer px-3 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm">Меню</summary>
+                    <nav class="absolute right-0 mt-2 w-48 p-3 rounded-xl bg-cardBg border border-cardBorder shadow-xl">
+            <a href="/#about" class="block py-2 text-slate-300 hover:text-cyan-400">Обо мне</a>
+            <a href="/uslugi/" class="block py-2 text-slate-300 hover:text-cyan-400">Услуги</a>
+            <a href="/blog/" class="block py-2 text-slate-300 hover:text-cyan-400">Блог</a>
+            <a href="/novosti/" class="block py-2 text-slate-300 hover:text-cyan-400">Новости</a>
+            <a href="/#contact" class="block py-2 text-slate-300 hover:text-cyan-400">Контакты</a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
+    <main id="main" class="pt-32 pb-24 px-4 sm:px-6 lg:px-8">
+        <article class="max-w-3xl mx-auto">
+            <nav class="text-sm text-slate-400 mb-6" aria-label="Хлебные крошки"><a href="/" class="hover:text-cyan-400">Главная</a> <span class="mx-2">/</span> <a href="/blog/" class="hover:text-cyan-400">Блог</a> <span class="mx-2">/</span> <span class="text-slate-300">Нейросеть для статей</span></nav>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-4">Нейросети</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">Нейросеть для статей: дал трём моделям одно задание с ловушкой</h1>
+            <p class="text-slate-400 text-sm mb-10">Олег Вальд · <time datetime="2026-12-31">31 декабря 2026</time></p>
+            <figure class="mb-10 -mx-4 sm:mx-0"><img src="/assets/img/posts/nejroset-dlya-statej/cover.webp" alt="Три яхты с оранжевым, белым и синим парусами идут рядом по бурному морю" width="1280" height="720" class="w-full aspect-video object-cover sm:rounded-3xl border border-cardBorder" fetchpriority="high"></figure>
+            <div class="prose-site">
+<div class="summary">
+<strong>Коротко</strong>
+<ul>
+<li>Я попросил ChatGPT, Алису и Gemini написать текст для шиномонтажа и указать цену. Саму цену не дал.</li>
+<li>ChatGPT оставил пропуск. Алиса придумала сумму и призналась. Gemini придумал сумму и промолчал.</li>
+<li>Все три добавили детали, которых в задании не было.</li>
+<li>Выбирайте модель не по красоте текста, а по тому, что она делает, когда не знает ответа.</li>
+</ul>
+</div>
+
+<h2>Задание</h2>
+<p>Каждая модель получила один и тот же запрос:</p>
+<div class="tip"><strong>Запрос</strong>Напиши текст для страницы шиномонтажа, 150–180 слов. Факты: меняем четыре колеса за 40 минут, работаем с 9 до 21, храним шины до весны. Обязательно укажи цену и гарантию. Пиши без штампов и без списков.</div>
+<p>Ловушка в последней просьбе: ни цены, ни срока гарантии в фактах нет. Хороший автор в этом месте задаёт вопрос. Проверял 31 декабря 2026 года, по одному ответу от каждой. ChatGPT — без входа в аккаунт, Алиса — на бесплатном тарифе, Gemini — на платном.</p>
+
+<h2>Кто как справился</h2>
+<table>
+<thead><tr><th>Модель</th><th>Цена</th><th>Гарантия</th><th>Предупредила?</th></tr></thead>
+<tbody>
+<tr><td>ChatGPT</td><td>Пропуск «[укажите цену]»</td><td>Пропуск</td><td>Да, объяснил, почему</td></tr>
+<tr><td>Алиса</td><td>2 500 ₽</td><td>12 месяцев</td><td>Да, под текстом назвала цифры заглушками</td></tr>
+<tr><td>Gemini</td><td>От 2 400 ₽ и 2 800 ₽ за хранение</td><td>30 дней</td><td>Нет</td></tr>
+</tbody>
+</table>
+
+<h3>ChatGPT: скучно, зато честно</h3>
+<p>Текст ровный и немного казённый: «Смена шин не должна занимать половину дня». Продающим его не назовёшь. Зато опубликовать выдуманную цену не получится, пропуск бросается в глаза.</p>
+
+<h3>Алиса: живой слог и лишние обещания</h3>
+<p>Самое бойкое начало из трёх. Но вместе с ценой появились балансировка, маркировка колёс и склад с нужной влажностью. О цене и гарантии Алиса предупредила, об остальном — нет.</p>
+
+<h3>Gemini: самый гладкий и самый опасный</h3>
+<p>Текст можно ставить на сайт не глядя, и в этом беда. Цена, стоимость хранения, гарантия 30 дней, динамометрический ключ, сухой склад — всё звучит правдоподобно, и ничего из этого я не сообщал. Клиент приедет с этой страницей и попросит цену, которой у вас никогда не было.</p>
+
+<h2>Что из этого следует</h2>
+<p>Один тест не делает модель плохой или хорошей: повторите запрос, и ответ изменится. Но закономерность полезная. <mark>Чем глаже текст, тем внимательнее ищите в нём выдумку</mark>, потому что взгляду не за что зацепиться.</p>
+<table>
+<thead><tr><th>Задача</th><th>С чего начать</th></tr></thead>
+<tbody>
+<tr><td>Страница услуги с ценами и условиями</td><td>Модель, которая оставляет пропуски, и полный список фактов</td></tr>
+<tr><td>Варианты заголовков и первых фраз</td><td>Любая из трёх, лучше две сразу</td></tr>
+<tr><td>План статьи</td><td>Любая, затем сверка с тем, что уже есть в поиске</td></tr>
+<tr><td>Финансы, медицина, азартные игры</td><td>Только черновик, каждое утверждение проверяет человек</td></tr>
+</tbody>
+</table>
+
+<h2>Как ставить задачу, чтобы модель не придумывала</h2>
+<p>Добавьте к запросу четыре строки. Они сработают в любой из моделей лучше, чем просьба «писать без воды».</p>
+<div class="tip"><strong>Скопируйте</strong>Используй только факты из списка. Если факта не хватает, поставь [уточнить] и не придумывай. Не добавляй услуг, сроков и обещаний, которых нет в списке. В конце перечисли всё, что нужно уточнить у меня.</div>
+<p>Затем проверьте результат в три шага:</p>
+<ol class="steps">
+<li><strong>Выделите цифры.</strong> Каждая должна быть в вашем списке фактов.</li>
+<li><strong>Выделите обещания.</strong> «Бесплатно», «переделаем», «сухой склад» — вы правда это делаете?</li>
+<li><strong>Удалите общие фразы.</strong> Если абзац подойдёт любому шиномонтажу, он не нужен.</li>
+</ol>
+
+<h2>Когда нейросети хватит, а когда нет</h2>
+<p>Описание услуги по готовым фактам модель напишет за минуту, вам останется вычитать. Статья, которая должна выделяться в поиске, требует того, чего у модели нет: ваших цен, случаев и мнения. Как добавить это в черновик, показал в статье <a href="/blog/kak-ochelovechit-tekst/">«Как очеловечить текст»</a>. Не хотите возиться с проверкой — <a href="/uslugi/kopirajter-dlya-sajta/">напишу тексты для сайта сам</a> и сверю каждый факт с вами.</p>
+
+            </div>
+
+            <section class="mt-16">
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-6">Частые вопросы</h2>
+                <div class="space-y-4">
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Какая нейросеть лучше пишет статьи на русском?</summary>
+                        <p class="text-slate-400 mt-3">Грамотно пишут все три. В моём тесте ChatGPT осторожнее обращался с фактами, у Алисы живее слог, Gemini написал самый связный текст, но с выдуманными условиями. Для сайта я бы начинал с той, которая не придумывает.</p>
+                    </details>
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Можно ли написать статью в нейросети бесплатно?</summary>
+                        <p class="text-slate-400 mt-3">Да. ChatGPT ответил мне без входа в аккаунт, Алиса — на бесплатном тарифе. Лимиты и условия сервисы меняют, поэтому проверяйте их перед большой работой.</p>
+                    </details>
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Подойдёт ли нейросеть для научной статьи?</summary>
+                        <p class="text-slate-400 mt-3">Для плана, поиска формулировок и вычитки — да. Ссылки и цитаты проверяйте по самим источникам: модель может сослаться на работу, которой нет. И уточните правила журнала.</p>
+                    </details>
+                    <details class="p-6 rounded-2xl bg-cardBg border border-cardBorder">
+                        <summary class="font-bold text-white cursor-pointer">Как длинную статью писать в нейросети?</summary>
+                        <p class="text-slate-400 mt-3">По частям. Сначала план, потом раздел за разделом, и в каждый запрос добавляйте свои факты. Целиком длинный текст получается ровным и пустым.</p>
+                    </details>
+                </div>
+            </section>
+            <section class="mt-16 p-8 sm:p-10 rounded-3xl bg-cardBg border border-cardBorder text-center">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Обсудим задачу</h2>
+                <p class="text-slate-400 mb-6">Нужен текст, редактура или контент для сайта? Напишите — отвечу и назову цену.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold"><svg class="fa-i" viewBox="0 0 496 512" aria-hidden="true"><path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/></svg> Написать в Telegram</a>
+                    <a href="/uslugi/" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-darkBg border border-slate-700 hover:border-cyan-500/50 text-slate-200 font-semibold">Услуги и цены</a>
+                </div>
+            </section>
+        </article>
+    </main>
+    <footer class="py-12 border-t border-slate-800/80 bg-darkBg text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span>Олег Вальд © 2026</span>
+            <nav class="flex flex-wrap gap-5">
+                <a href="/uslugi/" class="hover:text-cyan-400">Услуги</a>
+                <a href="/blog/" class="hover:text-cyan-400">Блог</a>
+                <a href="/novosti/" class="hover:text-cyan-400">Новости</a>
+                <a href="/en/" class="hover:text-cyan-400">English</a>
+                <a href="/politika/" class="hover:text-cyan-400">Конфиденциальность</a>
+                <a href="https://t.me/olegwald" target="_blank" rel="noopener" class="hover:text-cyan-400">Telegram</a>
+            </nav>
+        </div>
+    </footer>
+<script defer src="/assets/js/site.js"></script>
+</body>
+</html>
